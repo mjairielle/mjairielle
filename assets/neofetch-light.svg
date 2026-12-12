@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="268" viewBox="0 0 520 268" role="img" aria-labelledby="title desc">
+  <title id="title">Neofetch</title>
+  <desc id="desc">mjairielle@github profile summary</desc>
+  <rect width="520" height="268" rx="6" fill="#ffffff"/>
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve">
+    <text x="16" y="28" fill="#8c959f">┌─</text><text x="42" y="28" fill="#1f2328" font-weight="600">Neofetch</text><text x="118" y="28" fill="#8c959f" textLength="374" lengthAdjust="spacingAndGlyphs">─────────────────────────────────────────────</text><text x="494" y="28" fill="#8c959f">┐</text>
+    <text x="16" y="50" fill="#8c959f">│</text><text x="494" y="50" fill="#8c959f">│</text>
+    <text x="16" y="72" fill="#8c959f">│</text><text x="34" y="72" fill="#0969da" font-weight="600">╔═════════╗</text><text x="152" y="72" fill="#0969da" font-weight="600">mjairielle@github</text><text x="494" y="72" fill="#8c959f">│</text>
+    <text x="16" y="94" fill="#8c959f">│</text><text x="34" y="94" fill="#0969da" font-weight="600">║  > _    ║</text><text x="152" y="94" fill="#8c959f">─────────────────</text><text x="494" y="94" fill="#8c959f">│</text>
+    <text x="16" y="116" fill="#8c959f">│</text><text x="34" y="116" fill="#0969da" font-weight="600">║  /dev   ║</text><text x="152" y="116"><tspan fill="#1f2328" font-weight="600">Name</tspan><tspan fill="#59636e">: Jai</tspan></text><text x="494" y="116" fill="#8c959f">│</text>
+    <text x="16" y="138" fill="#8c959f">│</text><text x="34" y="138" fill="#0969da" font-weight="600">║  git    ║</text><text x="152" y="138"><tspan fill="#1f2328" font-weight="600">Web</tspan><tspan fill="#59636e">: markjairielle.vercel.app</tspan></text><text x="494" y="138" fill="#8c959f">│</text>
+    <text x="16" y="160" fill="#8c959f">│</text><text x="34" y="160" fill="#0969da" font-weight="600">║  build  ║</text><text x="152" y="160"><tspan fill="#1f2328" font-weight="600">Since</tspan><tspan fill="#59636e">: 2026</tspan></text><text x="494" y="160" fill="#8c959f">│</text>
+    <text x="16" y="182" fill="#8c959f">│</text><text x="34" y="182" fill="#0969da" font-weight="600">╚═════════╝</text><text x="152" y="182"><tspan fill="#1f2328" font-weight="600">Stats</tspan><tspan fill="#59636e">: 11 repos · 1 followers</tspan></text><text x="494" y="182" fill="#8c959f">│</text>
+    <text x="16" y="204" fill="#8c959f">│</text><text x="152" y="204"><tspan fill="#cf222e">███</tspan> <tspan fill="#9a6700">███</tspan> <tspan fill="#1a7f37">███</tspan> <tspan fill="#0969da">███</tspan> <tspan fill="#8250df">███</tspan> <tspan fill="#bf3989">███</tspan> <tspan fill="#1b7c83">███</tspan> <tspan fill="#59636e">███</tspan></text><text x="494" y="204" fill="#8c959f">│</text>
+    <text x="16" y="226" fill="#8c959f">│</text><text x="494" y="226" fill="#8c959f">│</text>
+    <text x="16" y="248" fill="#8c959f">└</text><text x="24.4" y="248" fill="#8c959f" textLength="469.6" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────────</text><text x="494" y="248" fill="#8c959f">┘</text>
+  </g>
+</svg>
