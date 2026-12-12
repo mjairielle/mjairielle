@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1056" height="246" viewBox="0 0 1056 246" role="img" aria-labelledby="title desc">
   <title id="title">mjairielle terminal header</title>
-  <desc id="desc">Animated ASCII coding terminal and steaming coffee mug beside the mjairielle nameplate</desc>
+  <desc id="desc">Animated ASCII coding terminal and steaming coffee mug beside the JAI nameplate</desc>
   <style>
     .steam { animation: steam-rise 2.8s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
     .s1 { animation-delay: 0s; }
@@ -53,11 +53,12 @@
     <text x="308" y="160"><tspan fill="#8c959f">│</tspan><tspan fill="#59636e">  coffee </tspan><tspan fill="#8c959f">├╯</tspan></text>
     <text x="308" y="182" fill="#8c959f">╰─────────╯</text>
     <text x="308" y="204" fill="#8c959f">═══════════</text>
-    <text x="472" y="72" fill="#0969da" font-weight="600"> _ __ ___    (_)  __ _ (_) _ __ (_)  ___ | || |  ___ </text>
-    <text x="472" y="94" fill="#0969da" font-weight="600">| &apos;_ ` _ \   | | / _` || || &apos;__|| | / _ \| || | / _ \</text>
-    <text x="472" y="116" fill="#0969da" font-weight="600">| | | | | |  | || (_| || || |   | ||  __/| || ||  __/</text>
-    <text x="472" y="138" fill="#0969da" font-weight="600">|_| |_| |_| _/ | \__,_||_||_|   |_| \___||_||_| \___|</text>
-    <text x="472" y="160" fill="#0969da" font-weight="600">           |__/                                      </text>
+    <text x="472" y="68" font-size="16" fill="#0969da" font-weight="600"> ██████╗   █████╗   ██████╗</text>
+    <text x="472" y="86" font-size="16" fill="#0969da" font-weight="600"> ╚═══██║  ██╔══██╗  ╚═██╔═╝</text>
+    <text x="472" y="104" font-size="16" fill="#0969da" font-weight="600">     ██║  ███████║    ██║  </text>
+    <text x="472" y="122" font-size="16" fill="#0969da" font-weight="600">██   ██║  ██╔══██║    ██║  </text>
+    <text x="472" y="140" font-size="16" fill="#0969da" font-weight="600">╚█████╔╝  ██║  ██║  ██████╗</text>
+    <text x="472" y="158" font-size="16" fill="#0969da" font-weight="600"> ╚════╝   ╚═╝  ╚═╝  ╚═════╝</text>
     <text x="472" y="198" fill="#59636e">&gt; building software, tinkering in the terminal</text>
     <text x="16" y="226" fill="#8c959f">└</text><text x="24.4" y="226" fill="#8c959f" textLength="1005.6" lengthAdjust="spacingAndGlyphs">───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text><text x="1030" y="226" fill="#8c959f">┘</text>
   </g>

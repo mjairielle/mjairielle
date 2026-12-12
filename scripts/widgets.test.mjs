@@ -172,6 +172,7 @@ describe('renderHeaderSvg', () => {
       assert.ok(svg.startsWith('<svg '));
       assert.ok(svg.trimEnd().endsWith('</svg>'));
       assert.ok(svg.includes('width="1056"'));
+      assert.ok(svg.includes('beside the JAI nameplate'));
       assert.ok(svg.includes('@media (prefers-reduced-motion: reduce)'));
       assert.ok(svg.includes('steam-rise'));
       assert.ok(svg.includes('cursor-blink'));

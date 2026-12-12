@@ -268,11 +268,12 @@ export function renderReposSvg(selection, themeName = 'dark') {
 }
 
 const HEADER_WORDMARK = [
-  " _ __ ___    (_)  __ _ (_) _ __ (_)  ___ | || |  ___ ",
-  "| '_ ` _ \\   | | / _` || || '__|| | / _ \\| || | / _ \\",
-  "| | | | | |  | || (_| || || |   | ||  __/| || ||  __/",
-  "|_| |_| |_| _/ | \\__,_||_||_|   |_| \\___||_||_| \\___|",
-  "           |__/                                      ",
+  ' ██████╗   █████╗   ██████╗',
+  ' ╚═══██║  ██╔══██╗  ╚═██╔═╝',
+  '     ██║  ███████║    ██║  ',
+  '██   ██║  ██╔══██║    ██║  ',
+  '╚█████╔╝  ██║  ██║  ██████╗',
+  ' ╚════╝   ╚═╝  ╚═╝  ╚═════╝',
 ];
 
 export function renderHeaderSvg(themeName = 'dark') {
@@ -288,13 +289,13 @@ export function renderHeaderSvg(themeName = 'dark') {
   const sideYs = [50, 72, 94, 116, 138, 160, 182, 204];
 
   const wordmarkLines = HEADER_WORDMARK.map(
-    (line, idx) => `<text x="472" y="${72 + idx * 22}" fill="${theme.accent}" font-weight="600">${escapeXml(line)}</text>`,
+    (line, idx) => `<text x="472" y="${68 + idx * 18}" font-size="16" fill="${theme.accent}" font-weight="600">${escapeXml(line)}</text>`,
   );
 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">`,
     `  <title id="title">mjairielle terminal header</title>`,
-    `  <desc id="desc">Animated ASCII coding terminal and steaming coffee mug beside the mjairielle nameplate</desc>`,
+    `  <desc id="desc">Animated ASCII coding terminal and steaming coffee mug beside the JAI nameplate</desc>`,
     `  <style>`,
     `    .steam { animation: steam-rise 2.8s cubic-bezier(0.77, 0, 0.175, 1) infinite; }`,
     `    .s1 { animation-delay: 0s; }`,
