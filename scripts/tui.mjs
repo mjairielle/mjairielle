@@ -12,7 +12,6 @@ export const THEMES = {
     track: '#d0d7de',
     accent: '#0969da',
     palette: ['#cf222e', '#9a6700', '#1a7f37', '#0969da', '#8250df', '#bf3989', '#1b7c83', '#59636e'],
-    heat: ['#d0d7de', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
   },
   dark: {
     bg: '#0d1117',
@@ -23,7 +22,6 @@ export const THEMES = {
     track: '#30363d',
     accent: '#58a6ff',
     palette: ['#f85149', '#d29922', '#3fb950', '#58a6ff', '#bc8cff', '#f778ba', '#39c5cf', '#8b949e'],
-    heat: ['#30363d', '#0e4429', '#006d32', '#26a641', '#39d353'],
   },
 };
 

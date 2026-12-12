@@ -1,11 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderSvg as renderTopLanguagesSvg } from './top-languages.mjs';
 import {
   computeCodingSchedule,
-  computeHeatmapAndStreak,
   computeStats,
-  renderHeatmapSvg,
+  renderHeaderSvg,
   renderNeofetchSvg,
   renderReposSvg,
   renderScheduleSvg,
@@ -80,62 +80,6 @@ describe('computeStats & renderStatsSvg', () => {
     assert.ok(svg.includes('1,100'));
     assert.ok(svg.includes('1,200'));
     assert.equal(getHeight(svg), 268);
-  });
-});
-
-describe('computeHeatmapAndStreak & renderHeatmapSvg', () => {
-  const makeWeeks = (counts) => {
-    const weeks = [];
-    const base = Date.UTC(2026, 0, 4); // Sunday
-    for (let i = 0; i < counts.length; i += 7) {
-      const slice = counts.slice(i, i + 7);
-      weeks.push({
-        contributionDays: slice.map((c, wd) => ({
-          date: new Date(base + (i + wd) * 86_400_000).toISOString().slice(0, 10),
-          contributionCount: c,
-          weekday: wd,
-        })),
-      });
-    }
-    return weeks;
-  };
-
-  it('computes current streak with today grace period and longest streak', () => {
-    // Days: [1,1,1,1,0, 1,1,0] -> longest=4, current=2 (yesterday+day before, today=0)
-    const calGrace = {
-      totalContributions: 6,
-      weeks: makeWeeks([1, 1, 1, 1, 0, 1, 1, 0]),
-    };
-    const resGrace = computeHeatmapAndStreak(calGrace);
-    assert.equal(resGrace.longestStreak, 4);
-    assert.equal(resGrace.currentStreak, 2);
-
-    // Ends with >0 today: [1,1,1,1,0, 1,1,2] -> longest=4, current=3
-    const calActive = {
-      totalContributions: 8,
-      weeks: makeWeeks([1, 1, 1, 1, 0, 1, 1, 2]),
-    };
-    const resActive = computeHeatmapAndStreak(calActive);
-    assert.equal(resActive.longestStreak, 4);
-    assert.equal(resActive.currentStreak, 3);
-  });
-
-  it('slices to last 26 weeks and renders 1056px SVG + empty fallback', () => {
-    const counts = new Array(52 * 7).fill(0).map((_, i) => (i % 3 === 0 ? 4 : 0));
-    const data = computeHeatmapAndStreak({ totalContributions: 121, weeks: makeWeeks(counts) });
-    assert.equal(data.weeks.length, 26);
-
-    for (const theme of ['light', 'dark']) {
-      const svg = renderHeatmapSvg(data, theme);
-      assert.ok(svg.includes('width="1056"'));
-      assert.ok(svg.includes('░░'));
-      assert.ok(svg.includes('██'));
-      assert.ok(svg.includes('Total (1y): 121'));
-    }
-
-    const emptySvg = renderHeatmapSvg(computeHeatmapAndStreak(null), 'dark');
-    assert.ok(emptySvg.includes('No contribution data yet'));
-    assert.equal(emptySvg.includes('NaN'), false);
   });
 });
 
@@ -218,5 +162,29 @@ describe('paired card height parity', () => {
     assert.equal(statsH, 268);
     assert.equal(langH, 268);
     assert.equal(schedH, 268);
+  });
+});
+
+describe('renderHeaderSvg', () => {
+  it('renders light/dark compositor-only animated header SVGs matching assets/header-*.svg', () => {
+    for (const theme of ['light', 'dark']) {
+      const svg = renderHeaderSvg(theme);
+      assert.ok(svg.startsWith('<svg '));
+      assert.ok(svg.trimEnd().endsWith('</svg>'));
+      assert.ok(svg.includes('width="1056"'));
+      assert.ok(svg.includes('@media (prefers-reduced-motion: reduce)'));
+      assert.ok(svg.includes('steam-rise'));
+      assert.ok(svg.includes('cursor-blink'));
+      assert.equal(svg.includes('NaN'), false);
+      assert.equal(svg.includes('undefined'), false);
+
+      const keyframesSection = svg.slice(svg.indexOf('@keyframes'), svg.indexOf('@media'));
+      for (const forbidden of ['width:', 'height:', 'top:', 'left:']) {
+        assert.equal(keyframesSection.includes(forbidden), false);
+      }
+
+      const asset = readFileSync(`assets/header-${theme}.svg`, 'utf8');
+      assert.equal(svg, asset);
+    }
   });
 });

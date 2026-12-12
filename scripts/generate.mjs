@@ -5,9 +5,8 @@ import { fetchOwnedReposData, fetchProfileData } from './github.mjs';
 import { aggregateLanguages, renderSvg as renderTopLanguagesSvg } from './top-languages.mjs';
 import {
   computeCodingSchedule,
-  computeHeatmapAndStreak,
   computeStats,
-  renderHeatmapSvg,
+  renderHeaderSvg,
   renderNeofetchSvg,
   renderReposSvg,
   renderScheduleSvg,
@@ -34,15 +33,14 @@ async function main() {
   const languages = aggregateLanguages(repos);
   const stats = computeStats(profile, repos);
   const schedule = computeCodingSchedule(commitDates, calendar, 8);
-  const heatmap = computeHeatmapAndStreak(calendar);
   const publicRepos = selectPublicRepos(profile);
 
   const outputs = [
+    ['header', (t) => renderHeaderSvg(t)],
     ['neofetch', (t) => renderNeofetchSvg(profile, t)],
     ['stats', (t) => renderStatsSvg(stats, t)],
     ['top-languages', (t) => renderTopLanguagesSvg(languages, t)],
     ['coding-schedule', (t) => renderScheduleSvg(schedule, t)],
-    ['heatmap', (t) => renderHeatmapSvg(heatmap, t)],
     ['repos', (t) => renderReposSvg(publicRepos, t)],
   ];
 

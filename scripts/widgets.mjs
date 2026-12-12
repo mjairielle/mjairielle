@@ -1,10 +1,12 @@
 import {
   escapeXml,
+  FONT_STACK,
   formatNum,
   formatPct,
   renderBlockBar,
   renderTuiCard,
   safeColor,
+  THEMES,
   truncate,
 } from './tui.mjs';
 
@@ -18,7 +20,6 @@ const EMBLEM = [
 ];
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function renderNeofetchSvg(profile, themeName = 'dark') {
   const login = profile?.login || 'user';
@@ -209,137 +210,6 @@ export function renderScheduleSvg(schedule, themeName = 'dark') {
   });
 }
 
-export function computeHeatmapAndStreak(calendar) {
-  const allWeeks = calendar?.weeks ?? [];
-  const days = [];
-  for (const week of allWeeks) {
-    for (const day of week?.contributionDays ?? []) {
-      days.push({
-        date: day?.date ?? '',
-        count: Number(day?.contributionCount) || 0,
-        weekday: day?.weekday ?? 0,
-      });
-    }
-  }
-
-  const total = calendar?.totalContributions ?? days.reduce((s, d) => s + d.count, 0);
-
-  let longestStreak = 0;
-  let run = 0;
-  for (const day of days) {
-    if (day.count > 0) {
-      run += 1;
-      if (run > longestStreak) longestStreak = run;
-    } else {
-      run = 0;
-    }
-  }
-
-  let currentStreak = 0;
-  let idx = days.length - 1;
-  if (idx >= 0 && days[idx].count === 0) {
-    idx -= 1;
-  }
-  while (idx >= 0 && days[idx].count > 0) {
-    currentStreak += 1;
-    idx -= 1;
-  }
-
-  const recentWeeks = allWeeks.slice(-26);
-  const maxCount = recentWeeks.reduce(
-    (max, w) => (w?.contributionDays ?? []).reduce((m, d) => Math.max(m, Number(d?.contributionCount) || 0), max),
-    0,
-  );
-
-  const weeks = recentWeeks.map((w) =>
-    (w?.contributionDays ?? []).map((d) => {
-      const count = Number(d?.contributionCount) || 0;
-      const level = count === 0 || maxCount === 0 ? 0 : Math.min(4, Math.ceil((count / maxCount) * 4));
-      return { date: d?.date ?? '', count, weekday: d?.weekday ?? 0, level };
-    }),
-  );
-
-  return { total, currentStreak, longestStreak, weeks };
-}
-
-export function renderHeatmapSvg(data, themeName = 'dark') {
-  const weeks = data?.weeks ?? [];
-  if (weeks.length === 0) {
-    return renderTuiCard({
-      width: 1056,
-      title: 'Contribution Activity (26w)',
-      desc: 'No contribution data yet',
-      themeName,
-      rows: [(y, theme) => `<text x="34" y="${y}" fill="${theme.muted}">No contribution data yet</text>`],
-      minRows: 10,
-    });
-  }
-
-  const colStartX = 84;
-  const colStep = 35;
-  const dayLabels = { 1: 'Mon', 3: 'Wed', 5: 'Fri' };
-
-  const monthRow = (y, theme) => {
-    const parts = [];
-    let prevMonth = -1;
-    let lastLabelCol = -3;
-    weeks.forEach((week, w) => {
-      const firstDate = week[0]?.date;
-      if (!firstDate) return;
-      const ms = Date.parse(`${firstDate}T00:00:00Z`);
-      if (Number.isNaN(ms)) return;
-      const month = new Date(ms).getUTCMonth();
-      if ((w === 0 || month !== prevMonth) && w - lastLabelCol >= 2) {
-        parts.push(`<text x="${colStartX + w * colStep}" y="${y}" fill="${theme.muted}">${MONTHS[month]}</text>`);
-        lastLabelCol = w;
-      }
-      prevMonth = month;
-    });
-    return parts.join('');
-  };
-
-  const dayRows = [];
-  for (let wd = 0; wd < 7; wd++) {
-    dayRows.push((y, theme) => {
-      const label = dayLabels[wd]
-        ? `<text x="34" y="${y}" fill="${theme.muted}">${dayLabels[wd]}</text>`
-        : '';
-      const cells = weeks.map((week, w) => {
-        const day = week.find((d) => d.weekday === wd);
-        if (!day) return '';
-        const ch = day.level === 0 ? '░░' : '██';
-        return `<text x="${colStartX + w * colStep}" y="${y}" fill="${theme.heat[day.level]}">${ch}</text>`;
-      }).join('');
-      return label + cells;
-    });
-  }
-
-  const summaryText = `Total (1y): ${formatNum(data.total)}   │   Current streak: ${data.currentStreak}d   │   Longest streak: ${data.longestStreak}d`;
-  const rows = [
-    monthRow,
-    ...dayRows,
-    (y, theme) => `<text x="34" y="${y}" fill="${theme.frame}" textLength="980" lengthAdjust="spacingAndGlyphs">${'─'.repeat(116)}</text>`,
-    (y, theme) =>
-      `<text x="34" y="${y}" fill="${theme.text}">${escapeXml(summaryText)}</text>` +
-      `<text x="1014" y="${y}" text-anchor="end"><tspan fill="${theme.muted}">Less </tspan>` +
-      `<tspan fill="${theme.heat[0]}">░░</tspan> ` +
-      `<tspan fill="${theme.heat[1]}">██</tspan> ` +
-      `<tspan fill="${theme.heat[2]}">██</tspan> ` +
-      `<tspan fill="${theme.heat[3]}">██</tspan> ` +
-      `<tspan fill="${theme.heat[4]}">██</tspan>` +
-      `<tspan fill="${theme.muted}"> More</tspan></text>`,
-  ];
-
-  return renderTuiCard({
-    width: 1056,
-    title: 'Contribution Activity (26w)',
-    desc: `Total contributions (1y): ${formatNum(data.total)}, current streak ${data.currentStreak} days, longest streak ${data.longestStreak} days`,
-    themeName,
-    rows,
-    minRows: 10,
-  });
-}
-
 export function selectPublicRepos(profile, limit = 4) {
   const isPublic = (r) => Boolean(r && r.name && r.isPrivate === false);
   const pinned = (profile?.pinnedItems?.nodes ?? []).filter(isPublic);
@@ -395,4 +265,86 @@ export function renderReposSvg(selection, themeName = 'dark') {
     rows,
     minRows: 6,
   });
+}
+
+const HEADER_WORDMARK = [
+  " _ __ ___    (_)  __ _ (_) _ __ (_)  ___ | || |  ___ ",
+  "| '_ ` _ \\   | | / _` || || '__|| | / _ \\| || | / _ \\",
+  "| | | | | |  | || (_| || || |   | ||  __/| || ||  __/",
+  "|_| |_| |_| _/ | \\__,_||_||_|   |_| \\___||_||_| \\___|",
+  "           |__/                                      ",
+];
+
+export function renderHeaderSvg(themeName = 'dark') {
+  const theme = THEMES[themeName];
+  if (!theme) {
+    throw new Error(`Unknown theme: ${themeName}`);
+  }
+
+  const width = 1056;
+  const height = 246;
+  const okGreen = themeName === 'light' ? '#1a7f37' : '#3fb950';
+  const coffeeAmber = themeName === 'light' ? '#9a6700' : '#d29922';
+  const sideYs = [50, 72, 94, 116, 138, 160, 182, 204];
+
+  const wordmarkLines = HEADER_WORDMARK.map(
+    (line, idx) => `<text x="472" y="${72 + idx * 22}" fill="${theme.accent}" font-weight="600">${escapeXml(line)}</text>`,
+  );
+
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">`,
+    `  <title id="title">mjairielle terminal header</title>`,
+    `  <desc id="desc">Animated ASCII coding terminal and steaming coffee mug beside the mjairielle nameplate</desc>`,
+    `  <style>`,
+    `    .steam { animation: steam-rise 2.8s cubic-bezier(0.77, 0, 0.175, 1) infinite; }`,
+    `    .s1 { animation-delay: 0s; }`,
+    `    .s2 { animation-delay: -0.95s; }`,
+    `    .s3 { animation-delay: -1.9s; }`,
+    `    .cursor { animation: cursor-blink 1.1s steps(1, end) infinite; }`,
+    `    .ok-dot { animation: ok-pulse 2.4s cubic-bezier(0.77, 0, 0.175, 1) infinite; }`,
+    `    @keyframes steam-rise {`,
+    `      0% { opacity: 0; transform: translateY(6px); }`,
+    `      35% { opacity: 0.85; }`,
+    `      100% { opacity: 0; transform: translateY(-18px); }`,
+    `    }`,
+    `    @keyframes cursor-blink {`,
+    `      0%, 49% { opacity: 1; }`,
+    `      50%, 100% { opacity: 0; }`,
+    `    }`,
+    `    @keyframes ok-pulse {`,
+    `      0%, 100% { opacity: 1; }`,
+    `      50% { opacity: 0.45; }`,
+    `    }`,
+    `    @media (prefers-reduced-motion: reduce) {`,
+    `      .steam { animation: none; opacity: 0.5; transform: none; }`,
+    `      .cursor { animation: none; opacity: 0.9; }`,
+    `      .ok-dot { animation: none; opacity: 1; }`,
+    `    }`,
+    `  </style>`,
+    `  <rect width="${width}" height="${height}" rx="6" fill="${theme.bg}"/>`,
+    `  <g font-family="${FONT_STACK}" font-size="14" xml:space="preserve">`,
+    `    <text x="16" y="28" fill="${theme.frame}">┌─</text><text x="42" y="28" fill="${theme.title}" font-weight="600">mjairielle@github:~</text><text x="212" y="28" fill="${theme.frame}" textLength="816" lengthAdjust="spacingAndGlyphs">${'─'.repeat(94)}</text><text x="1030" y="28" fill="${theme.frame}">┐</text>`,
+    ...sideYs.map((y) => `    <text x="16" y="${y}" fill="${theme.frame}">│</text><text x="1030" y="${y}" fill="${theme.frame}">│</text>`),
+    `    <text x="46" y="72" fill="${theme.frame}">┌──────────────────────────┐</text>`,
+    `    <text x="46" y="94" fill="${theme.frame}">│</text><text x="64" y="94" fill="${theme.accent}">$ whoami</text><text x="272.8" y="94" fill="${theme.frame}">│</text>`,
+    `    <text x="46" y="116" fill="${theme.frame}">│</text><text x="64" y="116" fill="${theme.text}" font-weight="600">mjairielle</text><text x="272.8" y="116" fill="${theme.frame}">│</text>`,
+    `    <text x="46" y="138" fill="${theme.frame}">│</text><text x="64" y="138"><tspan class="ok-dot" fill="${okGreen}">●</tspan> <tspan fill="${theme.muted}">ready to build</tspan></text><text x="272.8" y="138" fill="${theme.frame}">│</text>`,
+    `    <text x="46" y="160" fill="${theme.frame}">│</text><text x="64" y="160" fill="${theme.accent}">&gt;</text><text class="cursor" x="80" y="160" fill="${theme.accent}">█</text><text x="272.8" y="160" fill="${theme.frame}">│</text>`,
+    `    <text x="46" y="182" fill="${theme.frame}">└───────────┬──┬───────────┘</text>`,
+    `    <text x="46" y="204" fill="${theme.frame}">        ════╧══╧════</text>`,
+    `    <text class="steam s1" x="326" y="102" fill="${theme.muted}">(</text>`,
+    `    <text class="steam s2" x="344" y="100" fill="${theme.muted}">)</text>`,
+    `    <text class="steam s3" x="362" y="103" fill="${theme.muted}">(</text>`,
+    `    <text x="308" y="116" fill="${theme.frame}">╭─────────╮</text>`,
+    `    <text x="308" y="138"><tspan fill="${theme.frame}">│</tspan><tspan fill="${coffeeAmber}"> ▓▓▓▓▓▓▓ </tspan><tspan fill="${theme.frame}">├╮</tspan></text>`,
+    `    <text x="308" y="160"><tspan fill="${theme.frame}">│</tspan><tspan fill="${theme.muted}">  coffee </tspan><tspan fill="${theme.frame}">├╯</tspan></text>`,
+    `    <text x="308" y="182" fill="${theme.frame}">╰─────────╯</text>`,
+    `    <text x="308" y="204" fill="${theme.frame}">═══════════</text>`,
+    ...wordmarkLines.map((line) => `    ${line}`),
+    `    <text x="472" y="198" fill="${theme.muted}">&gt; building software, tinkering in the terminal</text>`,
+    `    <text x="16" y="226" fill="${theme.frame}">└</text><text x="24.4" y="226" fill="${theme.frame}" textLength="1005.6" lengthAdjust="spacingAndGlyphs">${'─'.repeat(119)}</text><text x="1030" y="226" fill="${theme.frame}">┘</text>`,
+    `  </g>`,
+    `</svg>`,
+    '',
+  ].join('\n');
 }
