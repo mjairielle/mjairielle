@@ -9,7 +9,7 @@
 > **`$ cat intro.txt`**
 >
 > Hi, I'm **Jai** — I build software, tinker in the terminal, and ship tools that scratch an itch.
-> Currently working on `AI Engineering & Cybersecurity` · Reach me at `https://markjairielle.vercel.app`
+> Currently working on `AI Engineering & Cybersecurity` · Reach me at `https://markjairielle.vercel.app` or at `markjairielle.equizabal@gmail.com`
 
 <p align="center">
   <picture>
