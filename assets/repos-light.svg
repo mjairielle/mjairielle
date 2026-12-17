@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1056" height="246" viewBox="0 0 1056 246" role="img" aria-labelledby="title desc">
   <title id="title">Pinned Repositories</title>
-  <desc id="desc">FullStock (2 stars), AI-DeepFake-Detection (1 stars), Hash-Identifier (0 stars)</desc>
+  <desc id="desc">FullStock (2 stars), AI-DeepFake-Detection (1 stars), Hash-Identifier (0 stars), AutoQuiz (0 stars)</desc>
   <rect width="1056" height="246" rx="6" fill="#ffffff"/>
   <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve">
     <text x="16" y="28" fill="#8c959f">┌─</text><text x="42" y="28" fill="#1f2328" font-weight="600">Pinned Repositories</text><text x="210" y="28" fill="#8c959f" textLength="818" lengthAdjust="spacingAndGlyphs">─────────────────────────────────────────────────────────────────────────────────────────────────</text><text x="1030" y="28" fill="#8c959f">┐</text>
@@ -10,7 +10,7 @@
     <text x="16" y="116" fill="#8c959f">│</text><text x="34" y="116" fill="#0969da" font-weight="600">FullStock</text><text x="260" y="116" fill="#59636e">FullStock is an intelligent, web-based Inventory Mana…</text><text x="770" y="116"><tspan fill="#3572A5">● </tspan><tspan fill="#1f2328">Python</tspan></text><text x="1014" y="116" text-anchor="end" fill="#59636e">★ 2</text><text x="1030" y="116" fill="#8c959f">│</text>
     <text x="16" y="138" fill="#8c959f">│</text><text x="34" y="138" fill="#0969da" font-weight="600">AI-DeepFake-Detection</text><text x="260" y="138" fill="#59636e">—</text><text x="770" y="138"><tspan fill="#3572A5">● </tspan><tspan fill="#1f2328">Python</tspan></text><text x="1014" y="138" text-anchor="end" fill="#59636e">★ 1</text><text x="1030" y="138" fill="#8c959f">│</text>
     <text x="16" y="160" fill="#8c959f">│</text><text x="34" y="160" fill="#0969da" font-weight="600">Hash-Identifier</text><text x="260" y="160" fill="#59636e">—</text><text x="770" y="160"><tspan fill="#3178c6">● </tspan><tspan fill="#1f2328">TypeScript</tspan></text><text x="1014" y="160" text-anchor="end" fill="#59636e">★ 0</text><text x="1030" y="160" fill="#8c959f">│</text>
-    <text x="16" y="182" fill="#8c959f">│</text><text x="1030" y="182" fill="#8c959f">│</text>
+    <text x="16" y="182" fill="#8c959f">│</text><text x="34" y="182" fill="#0969da" font-weight="600">AutoQuiz</text><text x="260" y="182" fill="#59636e">Firefox extension and CLI for filling forms with answ…</text><text x="770" y="182"><tspan fill="#f1e05a">● </tspan><tspan fill="#1f2328">JavaScript</tspan></text><text x="1014" y="182" text-anchor="end" fill="#59636e">★ 0</text><text x="1030" y="182" fill="#8c959f">│</text>
     <text x="16" y="204" fill="#8c959f">│</text><text x="1030" y="204" fill="#8c959f">│</text>
     <text x="16" y="226" fill="#8c959f">└</text><text x="24.4" y="226" fill="#8c959f" textLength="1005.6" lengthAdjust="spacingAndGlyphs">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text><text x="1030" y="226" fill="#8c959f">┘</text>
   </g>
